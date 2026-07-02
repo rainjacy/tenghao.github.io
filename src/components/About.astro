@@ -1,0 +1,67 @@
+---
+const paragraphs = [
+  "我是一名在金融科技领域深耕 24 年的技术工作者,长期专注于企业级软件平台的研发与交付。得益于在业务流程管理(BPM)领域近 10 年的持续实践,我在银行流程体系的现代化与平台化建设上积累了较为完整的经验。",
+  "我习惯以解决问题和创造价值为导向 — 乐于倾听业务、研发与客户的需求,在沟通中寻求共识与最佳路径。",
+  "我的职业路径从一线开发起步,逐步走向系统设计、项目管理与团队领导。这一过程让我养成了务实、细致的工作习惯,也深知复杂系统的成功交付离不开清晰的架构、稳健的工程实现,以及团队的紧密协作。",
+  "我相信技术在不断演进,因此始终保持学习的心态,关注行业趋势,并尝试将合适的新技术引入到实际场景中,持续提升所负责系统的效能与生命力。"
+];
+---
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-eyebrow">关于我</div>
+    <h2 class="section-title">我是谁 — 一段话简介</h2>
+    {paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+    <div class="traits">
+      <div class="trait">
+        <h4>工程师</h4>
+        <p>从一行代码到一个完整平台。深耕 Java 生态与企业级开发,理解底层原理,也能写出可维护、可演进的生产代码。</p>
+      </div>
+      <div class="trait">
+        <h4>架构师</h4>
+        <p>从企业级架构、技术选型到平台化演进。具备从零到一的系统设计能力,以及大型分布式系统的治理经验。</p>
+      </div>
+      <div class="trait">
+        <h4>技术 Leader</h4>
+        <p>从需求分析到项目交付、团队管理。擅长跨团队沟通、风险控制、目标对齐,在复杂组织中推动事情真正发生。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .trait {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+
+  .trait h4 {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    color: var(--color-accent);
+  }
+
+  .trait p {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: var(--lh-base);
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .traits {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+const education = [
+  {
+    period: "2005.9 — 2007.7",
+    school: "武汉大学",
+    major: "软件工程",
+    degree: "硕士(学位)",
+    note: "优秀毕业研究生"
+  },
+  {
+    period: "1997.9 — 2001.6",
+    school: "成都理工学院",
+    major: "测量工程",
+    degree: "本科",
+    note: ""
+  }
+];
+
+const languages = [
+  { name: "英语", level: "CET-4 / 全国职称英语 B 级" }
+];
+
+const certs: { name: string; issuer: string }[] = [];
+---
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-eyebrow">教育背景</div>
+    <h2 class="section-title">教育背景与资历</h2>
+    <ol class="edu-list">
+      {education.map((e) => (
+        <li class="edu-item">
+          <div class="edu-period">{e.period}</div>
+          <div class="edu-content">
+            <h3 class="edu-school">{e.school}</h3>
+            <div class="edu-major">{e.major} · <span class="edu-degree">{e.degree}</span></div>
+            {e.note && <div class="edu-note">{e.note}</div>}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {languages.length > 0 && (
+      <div class="edu-block">
+        <h3>语言能力</h3>
+        <ul>
+          {languages.map((l) => <li>{l.name} — {l.level}</li>)}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .edu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-5);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .edu-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .edu-period {
+    font-size: var(--fs-sm);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    padding-top: 4px;
+  }
+
+  .edu-school {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .edu-major {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .edu-degree {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .edu-note {
+    font-size: var(--fs-xs);
+    color: var(--color-text-faint);
+    margin-top: 4px;
+  }
+
+  .edu-block h3 {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .edu-block ul {
+    list-style: disc;
+    padding-left: var(--space-5);
+    margin: 0;
+  }
+
+  .edu-block li {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .edu-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

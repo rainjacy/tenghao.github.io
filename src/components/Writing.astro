@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+const items = (await getCollection("writing")).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date)
+);
+---
+<section id="writing" class="section">
+  <div class="container">
+    <div class="section-eyebrow">文章</div>
+    <h2 class="section-title>文章</h2>
+    {items.length === 0 ? (
+      <div class="empty">
+        <p>暂无文章。</p>
+        <p class="empty-hint">如果有在写技术博客或公众号,后续会在此列出。</p>
+      </div>
+    ) : (
+      <ul class="post-list">
+        {items.map((item) => (
+          <li class="post-item">
+            <div class="post-date">{item.data.date}</div>
+            <div class="post-content">
+              <h3 class="post-title">
+                {item.data.link ? (
+                  <a href={item.data.link} target="_blank" rel="noopener">{item.data.title} ↗</a>
+                ) : item.data.title}
+              </h3>
+              {item.data.summary && <p class="post-summary">{item.data.summary}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .empty {
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius);
+    padding: var(--space-6);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .empty-hint {
+    font-size: var(--fs-sm);
+    color: var(--color-text-faint);
+    margin: 0;
+  }
+
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .post-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-date {
+    font-size: var(--fs-xs);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    padding-top: 4px;
+  }
+
+  .post-title {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .post-summary {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .post-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import { SITE } from "../consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE.tagline,
+  description = `${SITE.name} — ${SITE.subtitle}`
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <footer style="border-top: 1px solid var(--color-border); margin-top: var(--space-9); padding: var(--space-6) 0; color: var(--color-text-faint); font-size: var(--fs-xs);">
+      <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3);">
+        <span>© {new Date().getFullYear()} {SITE.shortName}. All rights reserved.</span>
+        <span>由 Astro 构建 · 部署于 GitHub Pages</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  main {
+    min-height: calc(100vh - var(--nav-height) - 100px);
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import { SITE } from "../consts";
+---
+<section id="resume" class="section">
+  <div class="container">
+    <div class="resume-card">
+      <div class="resume-content">
+        <h2 class="resume-title">下载简历</h2>
+        <p class="resume-desc">
+          一页 PDF 简历,适合直接发给 HR 或猎头。如果需要其他格式,也可以邮箱联系我。
+        </p>
+      </div>
+      <a class="btn btn-primary resume-btn" href="/resume.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        resume.pdf
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .resume-card {
+    background: var(--color-text);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .resume-content {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .resume-title {
+    color: #fff;
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .resume-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+
+  .resume-btn {
+    background: #fff;
+    color: var(--color-text);
+    border-color: #fff;
+  }
+
+  .resume-btn:hover {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+  }
+</style>

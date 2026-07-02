@@ -1,0 +1,100 @@
+---
+import { SITE } from "../consts";
+---
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-eyebrow">联系</div>
+    <h2 class="section-title">联系我</h2>
+    <p class="contact-lead">
+      招聘方、合作客户、或者只是想聊聊技术与行业,都欢迎。
+      我会在 1-2 个工作日内回复。
+    </p>
+    <div class="contact-grid">
+      <a class="contact-card" href={`mailto:${SITE.email}`}>
+        <div class="contact-label">邮箱</div>
+        <div class="contact-value">{SITE.email}</div>
+        <div class="contact-arrow">→</div>
+      </a>
+      <a class="contact-card" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
+        <div class="contact-label">电话</div>
+        <div class="contact-value">{SITE.phone}</div>
+        <div class="contact-arrow">→</div>
+      </a>
+      <div class="contact-card contact-card-static">
+        <div class="contact-label">所在地</div>
+        <div class="contact-value">{SITE.location}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-lead {
+    color: var(--color-text-muted);
+    font-size: var(--fs-base);
+    margin-bottom: var(--space-6);
+    max-width: 560px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .contact-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-5);
+    color: var(--color-text);
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .contact-card:hover {
+    border-color: var(--color-text);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .contact-card-static:hover {
+    cursor: default;
+    transform: none;
+    border-color: var(--color-border);
+  }
+
+  .contact-label {
+    font-size: var(--fs-xs);
+    color: var(--color-text-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .contact-arrow {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    color: var(--color-text-faint);
+    font-size: var(--fs-base);
+  }
+
+  .contact-card:hover .contact-arrow {
+    color: var(--color-accent);
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

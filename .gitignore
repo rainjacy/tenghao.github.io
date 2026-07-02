@@ -1,0 +1,32 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# brainstorm / preview workspace
+.superpowers/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# source documents (sensitive)
+*.docx
+*.doc
+
+# environment variables
+.env
+.env.production
+
+# macOS / Windows system files
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/

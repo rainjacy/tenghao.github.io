@@ -1,0 +1,143 @@
+---
+import { getCollection } from "astro:content";
+const items = (await getCollection("projects")).sort(
+  (a, b) => b.data.order - a.data.order
+);
+---
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-eyebrow">项目经验</div>
+    <h2 class="section-title">代表项目 · 共 12 个</h2>
+    <p class="section-intro">
+      以下项目均经过脱敏处理(客户名与具体业务数据已替换为泛称),仅展示技术方案、个人角色与解决思路。
+    </p>
+    <ol class="proj-list">
+      {items.map((item) => (
+        <li class="proj-item">
+          <div class="proj-head">
+            <div class="proj-meta">
+              <span class="proj-period">{item.data.period}</span>
+              <span class="proj-tag">{item.data.domain}</span>
+            </div>
+            <h3 class="proj-title">{item.data.title}</h3>
+            <div class="proj-role">{item.data.role}</div>
+          </div>
+          <p class="proj-summary">{item.data.summary}</p>
+          {item.data.highlights.length > 0 && (
+            <ul class="proj-highlights">
+              {item.data.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          )}
+          {item.data.stack.length > 0 && (
+            <div class="proj-stack">
+              {item.data.stack.map((s) => <span class="stack-tag">{s}</span>)}
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section-intro {
+    font-size: var(--fs-sm);
+    color: var(--color-text-subtle);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-6);
+  }
+
+  .proj-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .proj-item {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .proj-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .proj-head {
+    margin-bottom: var(--space-3);
+  }
+
+  .proj-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .proj-period {
+    font-size: var(--fs-xs);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .proj-tag {
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .proj-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .proj-role {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .proj-summary {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: var(--lh-base);
+    margin-bottom: var(--space-3);
+  }
+
+  .proj-highlights {
+    list-style: disc;
+    margin: 0 0 var(--space-3) 0;
+    padding-left: var(--space-5);
+  }
+
+  .proj-highlights li {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: var(--lh-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: var(--space-3);
+  }
+
+  .stack-tag {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+</style>

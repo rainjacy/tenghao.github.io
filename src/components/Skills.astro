@@ -1,0 +1,123 @@
+---
+const groups = [
+  {
+    title: "后端 & 架构",
+    items: [
+      "Java / JVM · Spring Boot / Spring Cloud (Alibaba)",
+      "微服务架构 / 分布式系统设计",
+      "企业级低代码 / 流程平台 (BPMN 引擎)",
+      "云原生 · Docker · Kubernetes"
+    ]
+  },
+  {
+    title: "前端 & 全栈",
+    items: [
+      "Vue.js / React · TypeScript",
+      "企业级前端开发平台 / 物料市场",
+      "复杂 SPA 工程化",
+      "从前端到后端的全链路视角"
+    ]
+  },
+  {
+    title: "数据 & 中间件",
+    items: [
+      "MySQL / Oracle · 性能优化",
+      "Redis / MongoDB · NoSQL 应用",
+      "Kafka / RocketMQ · 消息队列",
+      "Nacos / Sentinel · 服务治理"
+    ]
+  },
+  {
+    title: "研发效能 & 协作",
+    items: [
+      "DevOps / CI/CD 流水线",
+      "研发管理工具 (需求 / 任务 / 看板)",
+      "多角色权限 / 文档版本管理",
+      "项目管理 · 风险控制 · 跨团队协作"
+    ]
+  }
+];
+---
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-eyebrow">技能栈</div>
+    <h2 class="section-title">我使用的技术与工具</h2>
+    <p class="section-lead">
+      24 年积累的技术栈,横跨前后端、架构与项目管理。这里只列主要项,具体项目用到的工具会写在对应项目里。
+    </p>
+    <div class="skill-grid">
+      {groups.map((g) => (
+        <div class="skill-group">
+          <h3 class="skill-title">{g.title}</h3>
+          <ul class="skill-items">
+            {g.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-lead {
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .skill-group {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+
+  .skill-title {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skill-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .skill-items li {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: var(--lh-base);
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-3);
+    position: relative;
+  }
+
+  .skill-items li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 4px;
+    height: 4px;
+    background: var(--color-accent);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 720px) {
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
