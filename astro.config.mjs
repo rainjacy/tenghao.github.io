@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://tenghao.github.io',
-  base: '/',
+  site: 'https://rainjacy.github.io',
+  base: '/tenghao.github.io',
   output: 'static',
   build: {
     format: 'directory'

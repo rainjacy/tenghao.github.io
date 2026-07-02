@@ -29,7 +29,7 @@ npm run build
    npx gh-pages -d dist
    ```
 4. 在仓库 Settings → Pages 选择 `gh-pages` 分支
-5. 访问 `https://tenghao.github.io`
+5. 访问 `https://rainjacy.github.io/tenghao.github.io/`
 
 ## 内容编辑
 
